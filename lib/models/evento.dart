@@ -3,9 +3,10 @@ import 'package:flutter/material.dart';
 
 /// Catálogo de vestimenta para un evento.
 enum Vestimenta {
-  informal('Informal', Icons.checkroom, Colors.teal),
-  formal('Formal', Icons.business_center, Colors.indigo),
-  otro('Otro', Icons.style, Colors.deepOrange);
+  // Tonos suaves que combinan con la paleta coral/rosa.
+  informal('Informal', Icons.checkroom, Color(0xFF3FA796)),
+  formal('Formal', Icons.business_center, Color(0xFF6466C9)),
+  otro('Otro', Icons.style, Color(0xFFE38B2C));
 
   const Vestimenta(this.etiqueta, this.icono, this.color);
 

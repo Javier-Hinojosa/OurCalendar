@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
-import 'package:intl/intl.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../models/evento.dart';
+import '../utils/formato_hora.dart';
 
 /// Recordatorios locales: una notificación a las 8:00 am del día de cada
 /// evento. Sólo funciona en Android; en el resto de plataformas no hace nada.
@@ -110,7 +110,7 @@ class NotificacionesService {
         scheduledDate: aviso,
         title: 'Hoy: ${e.nombre}',
         body:
-            '${DateFormat.Hm('es').format(e.fecha)} · ${e.lugar}\n'
+            '${formatoHora(e.fecha)} · ${e.lugar}\n'
             'Vestimenta: ${e.vestimentaTexto}',
         notificationDetails: _detalles,
         androidScheduleMode: modo,

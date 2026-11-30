@@ -13,9 +13,17 @@ class EventosService {
       _db.collection('eventos');
 
   /// Eventos del mes que contiene [mes], en tiempo real y ordenados por hora.
-  Stream<List<Evento>> eventosDelMes(DateTime mes) {
-    final inicio = DateTime(mes.year, mes.month);
-    final fin = DateTime(mes.year, mes.month + 1);
+  Stream<List<Evento>> eventosDelMes(DateTime mes) => eventosEntre(
+    DateTime(mes.year, mes.month),
+    DateTime(mes.year, mes.month + 1),
+  );
+
+  /// Eventos del año de [fecha].
+  Stream<List<Evento>> eventosDelAnio(DateTime fecha) =>
+      eventosEntre(DateTime(fecha.year), DateTime(fecha.year + 1));
+
+  /// Eventos con fecha en [inicio, fin), en tiempo real y ordenados por hora.
+  Stream<List<Evento>> eventosEntre(DateTime inicio, DateTime fin) {
     return _eventos
         .where('fecha', isGreaterThanOrEqualTo: Timestamp.fromDate(inicio))
         .where('fecha', isLessThan: Timestamp.fromDate(fin))

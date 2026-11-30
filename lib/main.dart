@@ -9,6 +9,7 @@ import 'firebase_options.dart';
 import 'screens/calendario_screen.dart';
 import 'services/eventos_service.dart';
 import 'services/notificaciones_service.dart';
+import 'theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -55,14 +56,10 @@ class CalendarioApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Calendario online',
+      title: 'Our Calendar',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
-      darkTheme: ThemeData(
-        colorSchemeSeed: Colors.indigo,
-        brightness: Brightness.dark,
-        useMaterial3: true,
-      ),
+      theme: construirTema(),
+      themeMode: ThemeMode.light,
       locale: const Locale('es', 'ES'),
       supportedLocales: const [Locale('es', 'ES'), Locale('en')],
       localizationsDelegates: const [

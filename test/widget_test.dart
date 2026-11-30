@@ -1,7 +1,8 @@
-import 'package:calendario_online/main.dart';
-import 'package:calendario_online/models/evento.dart';
-import 'package:calendario_online/services/eventos_service.dart';
-import 'package:calendario_online/services/notificaciones_service.dart';
+import 'package:OurCalendar/main.dart';
+import 'package:OurCalendar/models/evento.dart';
+import 'package:OurCalendar/services/eventos_service.dart';
+import 'package:OurCalendar/services/notificaciones_service.dart';
+import 'package:OurCalendar/utils/formato_hora.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -75,6 +76,19 @@ void main() {
         () => EventosService(firestore: _FirestoreNoUsado()).crear(pasado),
         throwsArgumentError,
       );
+    });
+  });
+
+  group('Formato de 12 horas', () {
+    setUpAll(() => initializeDateFormatting('es'));
+
+    test('mañana, tarde, mediodía y medianoche', () {
+      // intl usa espacios de no separación (U+00A0 / U+202F).
+      String norm(String s) => s.replaceAll(RegExp(r'\s'), ' ');
+      expect(norm(formatoHora(DateTime(2026, 12, 1, 9, 5))), '9:05 a. m.');
+      expect(norm(formatoHora(DateTime(2026, 12, 1, 18, 30))), '6:30 p. m.');
+      expect(norm(formatoHora(DateTime(2026, 12, 1, 12))), '12:00 p. m.');
+      expect(norm(formatoHora(DateTime(2026, 12, 1, 0, 15))), '12:15 a. m.');
     });
   });
 

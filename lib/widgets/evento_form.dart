@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../models/evento.dart';
+import '../theme/app_theme.dart';
+import '../utils/formato_hora.dart';
+import 'calendario_header.dart' show capitalizar;
 
 /// Hoja inferior para crear o editar un evento. Devuelve el [Evento] o null.
 Future<Evento?> mostrarFormularioEvento(
@@ -87,7 +90,7 @@ class _EventoFormState extends State<EventoForm> {
   }
 
   Future<void> _elegirHora() async {
-    final h = await showTimePicker(context: context, initialTime: _hora);
+    final h = await elegirHora12(context, _hora);
     if (h != null) setState(() => _hora = h);
   }
 
@@ -125,7 +128,7 @@ class _EventoFormState extends State<EventoForm> {
 
   @override
   Widget build(BuildContext context) {
-    final fechaTexto = DateFormat.yMMMMEEEEd('es').format(_fecha);
+    final fechaTexto = capitalizar(DateFormat.MMMEd('es').format(_fecha));
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -141,11 +144,23 @@ class _EventoFormState extends State<EventoForm> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: [
+              const Text(
+                'Calendario',
+                style: TextStyle(
+                  color: AppColors.coral,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
               Text(
                 _editando ? 'Editar evento' : 'Nuevo evento',
-                style: Theme.of(context).textTheme.titleLarge,
+                style: const TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.texto,
+                ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 18),
               TextFormField(
                 controller: _nombre,
                 autofocus: !_editando,
@@ -153,7 +168,6 @@ class _EventoFormState extends State<EventoForm> {
                 decoration: const InputDecoration(
                   labelText: 'Nombre del evento',
                   prefixIcon: Icon(Icons.event),
-                  border: OutlineInputBorder(),
                 ),
                 validator: _requerido,
               ),
@@ -164,14 +178,18 @@ class _EventoFormState extends State<EventoForm> {
                 decoration: const InputDecoration(
                   labelText: 'Lugar',
                   prefixIcon: Icon(Icons.place),
-                  border: OutlineInputBorder(),
                 ),
                 validator: _requerido,
               ),
               const SizedBox(height: 16),
-              Text(
-                '¿Cómo ir vestido?',
-                style: Theme.of(context).textTheme.labelLarge,
+              const Text(
+                '¿CÓMO IR VESTIDO?',
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 1.2,
+                  color: AppColors.coralOscuro,
+                ),
               ),
               const SizedBox(height: 8),
               SegmentedButton<Vestimenta>(
@@ -196,7 +214,6 @@ class _EventoFormState extends State<EventoForm> {
                     labelText: 'Especifica la vestimenta',
                     hintText: 'Ej. deportiva, temática, de gala…',
                     prefixIcon: Icon(Icons.edit_note),
-                    border: OutlineInputBorder(),
                   ),
                   validator: _requerido,
                 ),
@@ -215,7 +232,7 @@ class _EventoFormState extends State<EventoForm> {
                   OutlinedButton.icon(
                     onPressed: _elegirHora,
                     icon: const Icon(Icons.schedule),
-                    label: Text(_hora.format(context)),
+                    label: Text(formatoHoraDelDia(_hora)),
                   ),
                 ],
               ),
