@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Colección de eventos del calendario.
+    // ATENCIÓN: abierta a cualquiera (sin autenticación). Adecuado para
+    // desarrollo; añade Firebase Auth y restringe antes de producción.
+    match /eventos/{eventoId} {
+      allow read: if true;
+      allow create, update: if request.resource.data.nombre is string
+        && request.resource.data.nombre.size() > 0
+        && request.resource.data.lugar is string
+        && request.resource.data.vestimenta in ['informal', 'formal', 'otro']
+        && request.resource.data.fecha is timestamp
+        // No se aceptan fechas pasadas. Margen de 26 h porque el servidor
+        // no conoce la zona horaria del usuario (la app valida el día exacto).
+        && request.resource.data.fecha > request.time - duration.value(26, 'h');
+      allow delete: if true;
+    }
+  }
+}

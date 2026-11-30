@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "991820392426",
+    "project_id": "calendar-8adc2",
+    "storage_bucket": "calendar-8adc2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:991820392426:android:a99e63ceb7f86c20873493",
+        "android_client_info": {
+          "package_name": "com.calendar.calendario_online"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCoUzNq84fM4rmLwsic-DbtIuUU3WXQ4hI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
